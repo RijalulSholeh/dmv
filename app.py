@@ -40,13 +40,13 @@ st.markdown("""
         color: #181817 !important;
     }
 
-    /* Latar Utama & Sidebar */
+    /* Latar Utama & Ruang Atas Aman dari Toolbar */
     [data-testid="stAppViewContainer"], .main {
         background-color: #F8F7F4 !important;
         color: #181817 !important;
     }
     [data-testid="stAppViewContainer"] > .main .block-container {
-        padding-top: 2rem !important;
+        padding-top: 3.5rem !important;
         padding-bottom: 2.5rem !important;
     }
     [data-testid="stHeader"] {
@@ -57,7 +57,7 @@ st.markdown("""
         border-right: 1px solid #E5E2DC !important;
     }
 
-    /* Kunci Warna Teks Seluruh Widget Bawaan Streamlit */
+    /* Kunci Warna & Opasitas Teks Seluruh Komponen Streamlit */
     [data-testid="stSidebar"] p,
     [data-testid="stSidebar"] span,
     [data-testid="stSidebar"] label,
@@ -75,12 +75,54 @@ st.markdown("""
     [data-testid="stThumbValue"],
     [data-testid="stMarkdownContainer"] p,
     [data-testid="stMarkdownContainer"] li,
-    [data-testid="stCaptionContainer"] p,
     h1, h2, h3 {
         color: #181817 !important;
+        opacity: 1 !important;
     }
-    [data-testid="stCaptionContainer"] p {
+    [data-testid="stCaptionContainer"],
+    [data-testid="stCaptionContainer"] p,
+    [data-testid="stCaptionContainer"] * {
         color: #6E6B64 !important;
+        opacity: 1 !important;
+    }
+
+    /* Perbaiki Expander (Jenis Kontrak, dll.) agar Tidak Gelap */
+    [data-testid="stExpander"],
+    [data-testid="stExpander"] details,
+    [data-testid="stExpander"] summary {
+        background-color: #FFFFFF !important;
+        color: #181817 !important;
+        border-color: #E5E2DC !important;
+        border-radius: 12px !important;
+    }
+    [data-testid="stExpander"] summary:hover {
+        background-color: #F8F7F4 !important;
+    }
+
+    /* Perbaiki Tombol Upload & Tombol Secondary agar Tidak Gelap */
+    [data-testid="stFileUploader"] section {
+        background-color: #FFFFFF !important;
+        border: 1px dashed #D6D2C8 !important;
+    }
+    [data-testid="stFileUploader"] section * {
+        color: #181817 !important;
+    }
+    [data-testid="stFileUploader"] button,
+    .stButton > button,
+    button[kind="secondary"] {
+        background-color: #F2F0EC !important;
+        color: #181817 !important;
+        border: 1px solid #DFDCD4 !important;
+        border-radius: 10px !important;
+        font-weight: 500 !important;
+        font-size: 0.84rem !important;
+        white-space: nowrap !important;
+    }
+    [data-testid="stFileUploader"] button:hover,
+    .stButton > button:hover,
+    button[kind="secondary"]:hover {
+        background-color: #E5E2DA !important;
+        border-color: #262523 !important;
     }
 
     /* Ikon SVG & Dropdown Popover */
@@ -108,33 +150,33 @@ st.markdown("""
         background-color: #F2F0EC !important;
     }
 
-    /* File Uploader */
-    [data-testid="stFileUploader"] section {
-        background-color: #FFFFFF !important;
-        border: 1px dashed #D6D2C8 !important;
-    }
-    [data-testid="stFileUploader"] section * {
-        color: #181817 !important;
-    }
-
-    /* Navigasi Sidebar Bergaya Pill */
-    [data-testid="stSidebar"] div[role="radiogroup"] > label {
+    /* Navigasi Sidebar Bergaya Pill (Sembunyikan Lingkaran Radio Merah) */
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
         background-color: transparent !important;
         border-radius: 10px !important;
         padding: 8px 14px !important;
         margin-bottom: 3px !important;
     }
-    [data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover {
         background-color: #EAE7E0 !important;
     }
-    [data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label > div:first-of-type {
         display: none !important;
     }
-    [data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
         background-color: #E5E2DA !important;
         font-weight: 700 !important;
     }
 
+    /* Ubah Warna Centang Checkbox dari Merah ke Charcoal Ink */
+    [data-testid="stCheckbox"] label > div:first-of-type {
+        border-color: #8C8982 !important;
+        background-color: #FFFFFF !important;
+    }
+    [data-testid="stCheckbox"] label:has(input:checked) > div:first-of-type {
+        background-color: #262523 !important;
+        border-color: #262523 !important;
+    }
     input[type="checkbox"], input[type="radio"] {
         accent-color: #262523 !important;
     }
@@ -160,23 +202,25 @@ st.markdown("""
         font-weight: 700 !important;
         font-size: 1.75rem !important;
     }
-    [data-testid="stMetricDelta"] {
-        font-size: 0.8rem !important;
-    }
 
-    /* Tombol Preset & Reset */
-    .stButton > button {
-        background-color: #FFFFFF !important;
-        color: #181817 !important;
-        border: 1px solid #DFDCD4 !important;
-        border-radius: 10px !important;
-        font-weight: 500 !important;
-        font-size: 0.84rem !important;
-        white-space: nowrap !important;
-    }
-    .stButton > button:hover {
+    /* Perbaiki Kapsul Delta st.metric agar Terang & Tidak Terpotong */
+    [data-testid="stMetricDelta"] {
         background-color: #F2F0EC !important;
-        border-color: #262523 !important;
+        color: #57544E !important;
+        padding: 3px 10px !important;
+        border-radius: 8px !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+    }
+    [data-testid="stMetricDelta"] > div {
+        color: #57544E !important;
+        font-size: 0.78rem !important;
+        font-weight: 500 !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+    }
+    [data-testid="stMetricDelta"] svg {
+        display: none !important;
     }
 
     /* Kotak Alert / Callout Bawaan Streamlit */
@@ -304,7 +348,7 @@ df_filtered = df[
 ].copy()
 
 # 5. Header Halaman (Pure Streamlit Components)
-head_left, head_right = st.columns([3.2, 1])
+head_left, head_right = st.columns([3, 1.15])
 with head_left:
     st.caption("S. TELCO ANALYTICS · CUSTOMER CHURN ENVIRONMENT")
     st.title("Make room for clearer retention.")
@@ -342,7 +386,7 @@ k1, k2, k3, k4 = st.columns(4)
 k1.metric(
     label="Active customers",
     value=f"{total_cust:,}",
-    delta=f"{total_cust / len(df) * 100:.1f}% dataset ({churned_cust:,} churn)",
+    delta=f"{total_cust / len(df) * 100:.0f}% data · {churned_cust:,} churn",
     delta_color="off",
     border=True
 )
@@ -352,7 +396,7 @@ k2.metric(
     label="Churn rate",
     value=f"{churn_rate:.2f}%",
     delta=f"{diff_c:+.2f}% vs baseline" if not is_full else f"{rev_risk_pct:.1f}% revenue at risk",
-    delta_color="inverse" if not is_full else "off",
+    delta_color="off",
     border=True
 )
 
@@ -360,8 +404,8 @@ diff_m = avg_monthly - base_monthly
 k3.metric(
     label="Avg monthly bill",
     value=f"${avg_monthly:.2f}",
-    delta=f"${diff_m:+.2f} vs overall" if not is_full else f"${rev_lost:,.0f}/bln hilang",
-    delta_color="normal" if not is_full else "off",
+    delta=f"${diff_m:+.2f} vs overall" if not is_full else f"${rev_lost/1000:.1f}k/bln hilang",
+    delta_color="off",
     border=True
 )
 
@@ -370,7 +414,7 @@ k4.metric(
     label="Avg tenure",
     value=f"{avg_tenure:.1f} mo",
     delta=f"{diff_t:+.1f} bln vs overall" if not is_full else f"Median {med_tenure:.0f} bulan",
-    delta_color="normal" if not is_full else "off",
+    delta_color="off",
     border=True
 )
 
