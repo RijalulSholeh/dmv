@@ -62,9 +62,7 @@ tab1, tab2, tab3 = st.tabs([
     "3. K-Means Clustering"
 ])
 
-# ==========================================
 # TAB 1: EKSPLORASI DATA (EDA)
-# ==========================================
 with tab1:
     c_left, c_right = st.columns([1, 3])
     with c_left:
@@ -99,9 +97,7 @@ with tab1:
         fig_eda.update_layout(template="plotly_white", height=420)
         st.plotly_chart(fig_eda, use_container_width=True)
 
-# ==========================================
 # TAB 2: PRINCIPAL COMPONENT ANALYSIS (PCA)
-# ==========================================
 with tab2:
     p_side, p_main = st.columns([1, 3])
     with p_side:
@@ -206,9 +202,7 @@ with tab2:
             ).round(4)
             st.dataframe(loading_df, use_container_width=True)
 
-# ==========================================
 # TAB 3: K-MEANS CLUSTERING
-# ==========================================
 with tab3:
     k_side, k_main = st.columns([1, 3])
     with k_side:
