@@ -125,20 +125,29 @@ st.markdown("""
         border-color: #262523 !important;
     }
 
-    /* Ikon SVG & Dropdown Popover */
+    /* Ikon SVG & Selectbox (Termasuk Semua Nested Wrapper di Dalamnya) */
     [data-testid="stSidebar"] svg,
     [data-testid="stExpander"] svg,
     div[data-baseweb="select"] svg {
         fill: #181817 !important;
         color: #181817 !important;
     }
-    div[data-baseweb="select"] > div {
+    div[data-baseweb="select"],
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="select"] > div > div,
+    div[data-baseweb="base-input"] {
         background-color: #FFFFFF !important;
         border-color: #DFDCD4 !important;
         color: #181817 !important;
     }
+    div[data-baseweb="select"] div,
     div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input {
+        color: #181817 !important;
+        -webkit-text-fill-color: #181817 !important;
+    }
     div[data-baseweb="popover"],
+    div[data-baseweb="popover"] > div,
     div[data-baseweb="menu"],
     ul[role="listbox"],
     li[role="option"] {
@@ -148,6 +157,7 @@ st.markdown("""
     li[role="option"]:hover,
     li[role="option"][aria-selected="true"] {
         background-color: #F2F0EC !important;
+        color: #181817 !important;
     }
 
     /* Navigasi Sidebar Bergaya Pill (Sembunyikan Lingkaran Radio Merah) */
@@ -223,15 +233,27 @@ st.markdown("""
         display: none !important;
     }
 
-    /* Kotak Alert / Callout Bawaan Streamlit */
-    [data-testid="stAlert"] {
+    /* Kotak Alert / Callout Bawaan Streamlit (Target Outer & Inner div[role="alert"]) */
+    [data-testid="stAlert"],
+    [data-testid="stAlert"] > div,
+    [data-testid="stAlertContainer"],
+    div[role="alert"] {
         background-color: #F8F7F4 !important;
         color: #181817 !important;
-        border: 1px solid #E5E2DC !important;
-        border-radius: 10px !important;
+        border: 1px solid #E2DFD7 !important;
+        border-radius: 12px !important;
     }
-    [data-testid="stAlert"] p {
+    [data-testid="stAlert"] p,
+    [data-testid="stAlert"] span,
+    [data-testid="stAlert"] strong,
+    [data-testid="stAlert"] em,
+    div[role="alert"] * {
         color: #181817 !important;
+    }
+    [data-testid="stAlert"] svg,
+    div[role="alert"] svg {
+        fill: #262523 !important;
+        color: #262523 !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -873,9 +895,9 @@ elif page == "Simulasi Churn":
             fig_gauge = go.Figure(go.Indicator(
                 mode="gauge+number",
                 value=churn_prob,
-                number={"suffix": "%", "font": {"size": 42, "color": "#181817"}},
+                number={"suffix": "%", "font": {"size": 40, "color": "#181817"}},
                 gauge={
-                    "axis": {"range": [0, 100], "tickcolor": "#78756E", "tickfont": {"color": "#181817"}},
+                    "axis": {"range": [0, 100], "tickcolor": "#78756E", "tickfont": {"color": "#181817", "size": 12}},
                     "bar": {"color": gauge_color},
                     "bgcolor": "#F2F0EC",
                     "steps": [
@@ -885,7 +907,8 @@ elif page == "Simulasi Churn":
                     ]
                 }
             ))
-            apply_editorial_chart(fig_gauge, height=255)
+            apply_editorial_chart(fig_gauge, height=275)
+            fig_gauge.update_layout(margin=dict(l=32, r=32, t=24, b=16))
             st.plotly_chart(fig_gauge, use_container_width=True, theme=None)
 
             if churn_prob >= 50:
